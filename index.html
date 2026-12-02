@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiesta Blanca 2026 · Presentación Equipo Directivo | Comfamiliar Risaralda</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy-950: #06101f;
+      --navy-900: #0a182e;
+      --navy-800: #132c52;
+      --blue-brand: #00549f;
+      --gold-300: #f7e3a6;
+      --gold-400: #f3d98b;
+      --gold-500: #d4af37;
+      --gold-600: #a68018;
+      --pearl: #fdfbf7;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #050d1a;
+      color: #f8fafc;
+      overflow: hidden;
+    }
+
+    .font-gala {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Escenario principal 16:9 responsivo */
+    .deck-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background: radial-gradient(circle at 15% 12%, rgba(243, 217, 139, 0.14) 0%, transparent 32%),
+                  radial-gradient(circle at 86% 18%, rgba(0, 84, 159, 0.22) 0%, transparent 34%),
+                  linear-gradient(160deg, #071326 0%, #0d203e 55%, #06101f 100%);
+    }
+
+    .slides-stage {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 24px 66px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1280px;
+      height: 100%;
+      max-height: 740px;
+      border-radius: 26px;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      animation: slideIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .slide-dark {
+      background: radial-gradient(circle at 82% 14%, rgba(243, 217, 139, 0.16) 0%, transparent 38%),
+                  radial-gradient(circle at 12% 88%, rgba(56, 189, 248, 0.12) 0%, transparent 35%),
+                  linear-gradient(145deg, #0a182e 0%, #11284b 58%, #071223 100%);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      color: #f8fafc;
+    }
+
+    .slide-pearl {
+      background: linear-gradient(180deg, #ffffff 0%, #fbf8f1 100%);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      color: #0f172a;
+    }
+
+    .gold-rule {
+      height: 3px;
+      background: linear-gradient(90deg, #0a182e 0%, #d4af37 50%, #0a182e 100%);
+    }
+
+    .glass-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(243, 217, 139, 0.24);
+      backdrop-filter: blur(8px);
+    }
+
+    .pearl-box {
+      background: #ffffff;
+      border: 1px solid #e6dcc7;
+      box-shadow: 0 6px 20px rgba(10, 24, 46, 0.05);
+    }
+
+    /* Luces bokeh sutiles en portada */
+    .bokeh {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255, 246, 218, 0.85) 0%, rgba(243, 217, 139, 0.25) 45%, transparent 72%);
+    }
+
+    /* Barra inferior de controles */
+    .deck-controls {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 54px;
+      background: rgba(6, 16, 31, 0.92);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      z-index: 40;
+    }
+
+    .progress-track {
+      position: fixed;
+      bottom: 54px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 41;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37, #f7e3a6);
+      transition: width 0.3s ease;
+    }
+
+    .ctrl-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(243, 217, 139, 0.25);
+      color: #f8fafc;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .ctrl-btn:hover {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: #d4af37;
+      color: #f7e3a6;
+    }
+
+    /* Scrollbar discreta */
+    .slide::-webkit-scrollbar { width: 6px; }
+    .slide::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.45); border-radius: 999px; }
+
+    /* Modal Vista General (Índice de diapositivas) */
+    #overviewModal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(5, 13, 26, 0.94);
+      backdrop-filter: blur(10px);
+      padding: 28px;
+      overflow-y: auto;
+    }
+
+    /* Modo impresión / Exportar PDF */
+    @media print {
+      @page { size: landscape; margin: 0.4cm; }
+      html, body {
+        overflow: visible !important;
+        height: auto !important;
+        background: #ffffff !important;
+      }
+      .deck-viewport { display: block !important; height: auto !important; background: none !important; }
+      .slides-stage { display: block !important; padding: 0 !important; overflow: visible !important; }
+      .deck-controls, .progress-track, #overviewModal, .no-print { display: none !important; }
+      .slide {
+        display: flex !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        height: auto !important;
+        min-height: 18.5cm;
+        page-break-after: always;
+        break-after: page;
+        margin-bottom: 12px;
+        border-radius: 14px !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck-viewport">
+  <div class="slides-stage">
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 1: PORTADA EJECUTIVA                                          -->
+    <!-- =================================================================== -->
+    <section class="slide slide-dark active justify-between p-8 sm:p-12" data-title="Portada Ejecutiva">
+      <div class="bokeh" style="width:120px;height:120px;top:-20px;left:12%;"></div>
+      <div class="bokeh" style="width:90px;height:90px;top:30px;left:42%;"></div>
+      <div class="bokeh" style="width:140px;height:140px;top:-25px;right:10%;"></div>
+
+      <!-- Top bar -->
+      <div class="relative z-10 flex items-center justify-between border-b border-amber-300/20 pb-4">
+        <div class="flex items-center gap-4">
+          <img src="https://i.imgur.com/yyI6FWO.png" alt="Comfamiliar Risaralda" class="h-10 sm:h-12 w-auto object-contain drop-shadow-md">
+          <div class="hidden sm:block border-l border-amber-300/30 pl-3.5">
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">Subdirección DHO · Comité Fiesta</p>
+            <p class="text-[11px] text-blue-100/75">Planeación Estratégica 2026</p>
+          </div>
+        </div>
+        <span class="px-3.5 py-1.5 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-xs font-bold tracking-wider uppercase">
+          Presentación Equipo Directivo
+        </span>
+      </div>
+
+      <!-- Hero -->
+      <div class="relative z-10 my-auto py-4 max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase tracking-[0.2em] mb-4">
+          ✨ ¡Incondicionales con Risaralda!
+        </div>
+        <h1 class="font-gala text-5xl sm:text-7xl font-bold leading-none text-white tracking-tight">
+          Fiesta Blanca <span class="text-amber-300">2026</span>
+        </h1>
+        <p class="text-lg sm:text-2xl text-blue-100/90 font-medium mt-3 max-w-3xl leading-snug">
+          Ruta Estratégica, Experiencia Digital y Propuesta Presupuestal — Fiesta de Fin de Año para Colaboradores
+        </p>
+        <p class="text-sm text-blue-200/70 mt-2">
+          Un recorrido integral desde la inscripción verificada hasta el ingreso con QR, reconocimientos institucionales, movilidad segura y transparencia total en presupuesto y sorteos.
+        </p>
+      </div>
+
+      <!-- 4 Tarjetas Ancla -->
+      <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4 border-t border-amber-300/20">
+        <div class="glass-box rounded-2xl p-4">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-bold">Fecha y Horario</p>
+          <p class="text-base sm:text-lg font-extrabold text-white mt-1">18 Dic 2026</p>
+          <p class="text-xs text-blue-100/75">5:00 p. m. a 2:00 a. m.</p>
+        </div>
+        <div class="glass-box rounded-2xl p-4">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-bold">Escenario</p>
+          <p class="text-base sm:text-lg font-extrabold text-white mt-1">Expofuturo</p>
+          <p class="text-xs text-blue-100/75">Pabellón Principal · Pereira</p>
+        </div>
+        <div class="glass-box rounded-2xl p-4">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-amber-300 font-bold">Aforo Proyectado</p>
+          <p class="text-base sm:text-lg font-extrabold text-white mt-1">1.800 Personas</p>
+          <p class="text-xs text-blue-100/75">333 mesas · 1.000 cupos bus</p>
+        </div>
+        <div class="rounded-2xl p-4 bg-gradient-to-br from-amber-400/25 to-amber-500/10 border border-amber-300/55">
+          <p class="text-[10px] uppercase tracking-[0.2em] text-amber-200 font-bold">Presupuesto Techo 2026</p>
+          <p class="text-base sm:text-lg font-extrabold text-amber-300 mt-1">$450.000.000</p>
+          <p class="text-xs text-amber-100/85">Base actual: $326,86M (72,6%)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 2: PROPÓSITO ESTRATÉGICO E IDENTIDAD                          -->
+    <!-- =================================================================== -->
+    <section class="slide slide-pearl p-7 sm:p-10 justify-between" data-title="Propósito e Identidad">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">01 · Enfoque Estratégico</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-[#0a182e]">Propósito e Identidad de la Celebración</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0a182e] text-amber-300">Fiesta Blanca 2026</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+          <!-- Columna Izquierda: Propósito -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="pearl-box rounded-2xl p-5">
+              <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#0a182e] mb-2">🎯 Sentido Institucional</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Después de un año de grandes desafíos, aprendizajes y solidaridad —incluyendo la respuesta ejemplar de nuestros equipos ante la emergencia del 10 de agosto—, esta noche reúne a la gran familia <strong>Comfamiliar Risaralda</strong> para <strong>agradecer, reconocer a quienes dejan huella y fortalecer el orgullo de ser ¡Incondicionales con Risaralda!</strong>
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-2xl bg-[#0a182e] text-white p-4">
+                <div class="text-2xl">🤝</div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mt-2">Integración</h4>
+                <p class="text-xs text-blue-100/85 mt-1">1.800 colaboradores compartiendo bajo un mismo símbolo de unión.</p>
+              </div>
+              <div class="rounded-2xl bg-[#132c52] text-white p-4">
+                <div class="text-2xl">🏅</div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mt-2">Reconocimiento</h4>
+                <p class="text-xs text-blue-100/85 mt-1">Exaltación pública en 8 categorías de valores organizacionales.</p>
+              </div>
+              <div class="rounded-2xl bg-[#0a182e] text-white p-4">
+                <div class="text-2xl">📱</div>
+                <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mt-2">Orden y Control</h4>
+                <p class="text-xs text-blue-100/85 mt-1">Trazabilidad digital completa de inscripción, buses, ingreso y rifas.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Concepto Fiesta Blanca -->
+          <div class="lg:col-span-5 space-y-3.5">
+            <div class="rounded-2xl bg-gradient-to-br from-[#0a182e] to-[#173664] text-white p-5 border-2 border-amber-400/50">
+              <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">Concepto Creativo Principal</p>
+              <h3 class="font-gala text-3xl font-bold text-white mt-1">🤍 Temática: Fiesta Blanca</h3>
+              <p class="text-xs text-blue-100/90 mt-2 leading-relaxed">
+                Estética cálida y luminosa inspirada en noche bajo guirnaldas doradas: elegante, incluyente y fácil de cumplir para todos los colaboradores (prenda blanca total o blanco combinado con jean elegante).
+              </p>
+              <div class="mt-4 pt-3 border-t border-white/15 grid grid-cols-2 gap-2 text-xs">
+                <div><span class="text-amber-300 font-bold">Plazo inscripción:</span><br>10 de dic de 2026</div>
+                <div><span class="text-amber-300 font-bold">Cierre del evento:</span><br>2:00 a. m. con retorno</div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50 border border-amber-300 p-4">
+              <p class="text-xs font-bold text-amber-950">📌 Punto de decisión · Equipo Directivo</p>
+              <p class="text-xs text-amber-900/90 mt-1 leading-relaxed">
+                En la hoja presupuestal se contempla <strong>Fiesta Blanca</strong> (propuesta ya alineada en guión e identidad digital) con alternativa <strong>Ochentera</strong>. Recomendación del comité: ratificar <strong>Fiesta Blanca</strong> por su elegancia atemporal y menor costo de vestuario para el colaborador.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-slate-400 pt-3 border-t border-slate-200">
+        <span>Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <span>Diapositiva 2 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 3: ATMÓSFERA FIESTA BLANCA — DOS MOMENTOS VISUALES            -->
+    <!-- =================================================================== -->
+    <section class="slide slide-dark p-6 sm:p-9 justify-between" data-title="Código de Vestuario y Momentos">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-300/25 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">02 · Experiencia Visual Fiesta Blanca</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-white">Código de Vestuario y Dos Momentos de la Noche</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200">Haz clic en cada foto para ampliar</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-4">
+          <!-- PRIMER MOMENTO: CÓDIGO DE VESTUARIO -->
+          <div class="glass-box rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative overflow-hidden cursor-zoom-in group" onclick="openImageZoom(this.querySelector('img').src, 'Primer Momento · Código de Vestuario Fiesta Blanca (Bienvenida 5:00 p. m.)')">
+              <img src="https://i.imgur.com/jZl1GC4.png" alt="Primer Momento - Código de Vestuario Fiesta Blanca"
+                class="w-full h-[290px] sm:h-[330px] object-cover object-top transition duration-300 group-hover:scale-[1.02]">
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0a182e]/90 border border-amber-300/60 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider shadow">
+                1er Momento · Código de Vestuario
+              </div>
+              <div class="absolute bottom-0 inset-x-0 h-14 bg-gradient-to-t from-[#06101f] via-[#06101f]/75 to-transparent flex items-end justify-between px-4 pb-2.5">
+                <span class="text-xs font-bold text-white">🤍 Llegada, Cócteles & Fotografía</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#0a182e] border border-amber-300/50 text-amber-200 text-[10px] font-bold">5:00 p. m. · Expofuturo</span>
+              </div>
+            </div>
+            <div class="p-4 space-y-1.5 text-xs text-blue-100/90">
+              <p class="font-extrabold text-amber-300 uppercase tracking-wider text-[11px]">Guía Visual de Vestuario (Incluyente y Elegante)</p>
+              <p class="leading-relaxed">
+                <strong>Vestido blanco</strong>, o <strong>camisa / blusa blanca</strong> combinada con pantalón blanco o <strong>jean elegante</strong> y calzado cómodo para disfrutar toda la noche.
+              </p>
+            </div>
+          </div>
+
+          <!-- SEGUNDO MOMENTO: CENA E INTEGRACIÓN EN MESA -->
+          <div class="glass-box rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative overflow-hidden cursor-zoom-in group" onclick="openImageZoom(this.querySelector('img').src, 'Segundo Momento · Cena Buffet, Integración y Celebración en Mesa (333 Mesas)')">
+              <img src="https://i.imgur.com/Ii26uLT.png" alt="Segundo Momento - Cena e Integración en Mesa Fiesta Blanca"
+                class="w-full h-[290px] sm:h-[330px] object-cover object-center transition duration-300 group-hover:scale-[1.02]">
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-amber-400 text-[#0a182e] text-[11px] font-extrabold uppercase tracking-wider shadow">
+                2do Momento · Experiencia en Mesa
+              </div>
+              <div class="absolute bottom-0 inset-x-0 h-14 bg-gradient-to-t from-[#06101f] via-[#06101f]/75 to-transparent flex items-end justify-between px-4 pb-2.5">
+                <span class="text-xs font-bold text-white">🥂 Cena, Brindis e Integración</span>
+                <span class="px-2.5 py-1 rounded-full bg-[#0a182e] border border-amber-300/50 text-amber-200 text-[10px] font-bold">333 Mesas · 1.800 pax</span>
+              </div>
+            </div>
+            <div class="p-4 space-y-1.5 text-xs text-blue-100/90">
+              <p class="font-extrabold text-amber-300 uppercase tracking-wider text-[11px]">Ambientación Cálida y Compartir en Equipo</p>
+              <p class="leading-relaxed">
+                Mesas iluminadas bajo <strong>guirnaldas doradas</strong>, cena buffet plato fuerte con 50 meseros, 2 medias de aguardiente por mesa, hidratación y la gran fiesta con orquestas y rifas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-blue-200/50 pt-3 border-t border-white/10">
+        <span>Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <span>Diapositiva 3 de 12</span>
+      </div>
+    </section>
+    <!-- =================================================================== -->
+    <!-- SLIDE 3: RUTA END-TO-END DEL COLABORADOR                            -->
+    <!-- =================================================================== -->
+    <section class="slide slide-dark p-7 sm:p-10 justify-between" data-title="Ruta del Colaborador">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-300/25 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">02 · Experiencia End-to-End</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-white">La Ruta de la Fiesta: De la Inscripción al Ingreso</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200">Flujo 100% Digital</span>
+        </div>
+
+        <p class="text-sm text-blue-100/80 mt-3">
+          Un recorrido sin fricciones diseñado para evitar filas en Expofuturo, dimensionar con exactitud catering y buses, y garantizar transparencia en las rifas.
+        </p>
+
+        <!-- 5 Pasos Conectados -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3.5 mt-6">
+          <div class="glass-box rounded-2xl p-4 flex flex-col justify-between relative">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-amber-400 text-[#0a182e] font-extrabold flex items-center justify-center text-sm mb-3">01</div>
+              <h3 class="text-sm font-extrabold text-white">Invitación Interna</h3>
+              <p class="text-xs text-blue-100/80 mt-1.5 leading-relaxed">
+                Despliegue por todos los canales internos con enlace oficial y guía de vestuario Fiesta Blanca.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-white/10 text-[11px] font-bold text-amber-300">Cierre: 10 Dic 2026</div>
+          </div>
+
+          <div class="glass-box rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-amber-400 text-[#0a182e] font-extrabold flex items-center justify-center text-sm mb-3">02</div>
+              <h3 class="text-sm font-extrabold text-white">Inscripción 2 Pasos</h3>
+              <p class="text-xs text-blue-100/80 mt-1.5 leading-relaxed">
+                Valida cédula contra base de empleados activos, saluda por nombre, elige sede de bus y acepta <strong>Habeas Data</strong> (Ley 1581).
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-white/10 text-[11px] font-bold text-emerald-300">Cero externos / duplicados</div>
+          </div>
+
+          <div class="glass-box rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-amber-400 text-[#0a182e] font-extrabold flex items-center justify-center text-sm mb-3">03</div>
+              <h3 class="text-sm font-extrabold text-white">Pase Digital VIP</h3>
+              <p class="text-xs text-blue-100/80 mt-1.5 leading-relaxed">
+                Correo de gala con QR embebido offline + descarga directa en <strong>imagen PNG</strong>, calendario <code>.ics</code> y mapa de Expofuturo.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-white/10 text-[11px] font-bold text-sky-300">QR firmado con HMAC</div>
+          </div>
+
+          <div class="glass-box rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-amber-400 text-[#0a182e] font-extrabold flex items-center justify-center text-sm mb-3">04</div>
+              <h3 class="text-sm font-extrabold text-white">Movilidad Segura</h3>
+              <p class="text-xs text-blue-100/80 mt-1.5 leading-relaxed">
+                Control de abordaje QR de <strong>Ida y Regreso</strong> en buses saliendo de sedes <strong>Centro, Circunvalar y Dosquebradas</strong>.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-white/10 text-[11px] font-bold text-amber-300">1.000 cupos proyectados</div>
+          </div>
+
+          <div class="rounded-2xl p-4 flex flex-col justify-between bg-gradient-to-b from-amber-400/20 to-emerald-500/10 border border-amber-300/60">
+            <div>
+              <div class="w-9 h-9 rounded-xl bg-emerald-400 text-[#0a182e] font-extrabold flex items-center justify-center text-sm mb-3">05</div>
+              <h3 class="text-sm font-extrabold text-white">Check-in & Rifas</h3>
+              <p class="text-xs text-blue-100/90 mt-1.5 leading-relaxed">
+                Ingreso ágil con escáner QR en Expofuturo (5:00 p. m.) que <strong>habilita automáticamente</strong> la urna digital de las 100 rifas.
+              </p>
+            </div>
+            <div class="mt-4 pt-2 border-t border-white/15 text-[11px] font-bold text-emerald-300">Analytics en tiempo real</div>
+          </div>
+        </div>
+
+        <!-- Franja de impacto -->
+        <div class="mt-5 rounded-2xl bg-white/5 border border-white/10 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+          <div>
+            <p class="text-xl font-extrabold text-amber-300">&lt; 3 seg</p>
+            <p class="text-xs text-blue-100/80">Tiempo objetivo de validación por colaborador en puerta</p>
+          </div>
+          <div>
+            <p class="text-xl font-extrabold text-emerald-300">100% Trazable</p>
+            <p class="text-xs text-blue-100/80">Habeas Data, abordaje de buses, hora exacta de ingreso y acta de rifas</p>
+          </div>
+          <div>
+            <p class="text-xl font-extrabold text-sky-300">$0 Licencias</p>
+            <p class="text-xs text-blue-100/80">Plataforma propia construida sobre Google Workspace + Web HTTPS</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-blue-200/50 pt-3 border-t border-white/10">
+        <span>Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <span>Diapositiva 4 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 4: INSTRUMENTO TECNOLÓGICO "WOW" YA DESARROLLADO              -->
+    <!-- =================================================================== -->
+    <section class="slide slide-pearl p-7 sm:p-10 justify-between" data-title="Plataforma Tecnológica">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">03 · Innovación Propia</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-[#0a182e]">Instrumento Digital Fiesta Blanca 2026 (Listo para Operar)</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">✅ Desarrollado in-house</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+          <div class="pearl-box rounded-2xl p-5 flex gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#0a182e] text-amber-300 flex items-center justify-center text-2xl shrink-0">🎟️</div>
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0a182e]">Portal Colaborador & Pase VIP Offline</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Diseño de gala Fiesta Blanca con cuenta regresiva, guía de vestuario y agenda. Genera QR firmado (antifalsificación) descargable en <strong>PNG HD</strong> y evento <code>.ics</code> para que nadie dependa de señal móvil en Expofuturo.
+              </p>
+            </div>
+          </div>
+
+          <div class="pearl-box rounded-2xl p-5 flex gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-700 text-white flex items-center justify-center text-2xl shrink-0">📷</div>
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0a182e]">Escáner "Modo Concierto" + Plan B</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Lectura QR en vivo con pantalla completa verde/ámbar/rojo, sonido y vibración para entornos con música. Incluye búsqueda manual por cédula/nombre y <strong>registro de contingencia supervisado</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="pearl-box rounded-2xl p-5 flex gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-[#132c52] text-sky-300 flex items-center justify-center text-2xl shrink-0">📊</div>
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0a182e]">Centro de Mando Analytics en Vivo</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Panel directivo con cobertura sobre planta, aforo real en Expofuturo, curva de llegadas cada 30 min, ocupación real de buses por sede y comparativo de asistencia por Área, Proceso y Vinculación.
+              </p>
+            </div>
+          </div>
+
+          <div class="pearl-box rounded-2xl p-5 flex gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500 text-[#0a182e] flex items-center justify-center text-2xl shrink-0">🏆</div>
+            <div>
+              <h3 class="text-sm font-extrabold text-[#0a182e]">Gran Sorteo en Vivo (Proyectable en Tarima)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                Conectado directamente al Check-in real (solo participan presentes). Permite sortear 1 ganador en suspenso o tandas rápidas (ej. 12 ganadores), con confeti, acta automática en Google Sheets y control de ausentes.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-2xl bg-gradient-to-r from-[#0a182e] via-[#132c52] to-[#0a182e] text-white p-4 border border-amber-400/45 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div class="bg-white p-1.5 rounded-xl shadow shrink-0">
+              <div id="deck-app-qr" class="w-[74px] h-[74px] flex items-center justify-center"></div>
+            </div>
+            <div class="text-xs space-y-1">
+              <p class="text-amber-300 font-extrabold uppercase tracking-[0.18em] text-[10px]">🌐 Instrumento Oficial en Vivo (Escanea para probar ahora)</p>
+              <a href="https://talentohumanoccf.github.io/scaner-fiesta/" target="_blank" rel="noopener"
+                class="text-sm sm:text-base font-extrabold text-white underline decoration-amber-300 underline-offset-4 hover:text-amber-200 break-all">
+                https://talentohumanoccf.github.io/scaner-fiesta/
+              </a>
+              <p class="text-[11px] text-blue-100/80">
+                Blindaje <code>LockService</code> (1.800 usuarios), cámara en vivo HTTPS sin iframe, separación de roles y Ley 1581 Habeas Data.
+              </p>
+            </div>
+          </div>
+          <a href="https://talentohumanoccf.github.io/scaner-fiesta/" target="_blank" rel="noopener"
+            class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 hover:brightness-105 text-[#0a182e] text-xs font-extrabold shrink-0 shadow-lg transition no-print">
+            🚀 Abrir Demo en Vivo
+          </a>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-slate-400 pt-3 border-t border-slate-200">
+        <span>Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <span>Diapositiva 5 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 5: AGENDA DE LA NOCHE (18 DE DICIEMBRE)                       -->
+    <!-- =================================================================== -->
+    <section class="slide slide-dark p-7 sm:p-10 justify-between" data-title="Agenda de la Noche">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-300/25 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">04 · Guión y Ritmo de la Celebración</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-white">Agenda Oficial — Viernes 18 de Diciembre</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-amber-200 border border-amber-300/35">9 Horas de Celebración</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-5">
+          <!-- Bloque 1: Protocolo y Reconocimientos -->
+          <div class="glass-box rounded-2xl p-4 space-y-2.5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 border-b border-white/10 pb-1.5">🥂 Apertura, Protocolo y Reconocimientos</p>
+            <div class="flex gap-3 text-xs"><span class="font-extrabold text-amber-300 w-16 shrink-0">5:00 PM</span><span><strong>Ingreso Expofuturo Pabellón:</strong> Bienvenida DHO/Comité, validación QR y 4 estaciones de cócteles (Mojito, Gin Tonic, Margarita).</span></div>
+            <div class="flex gap-3 text-xs"><span class="font-extrabold text-amber-300 w-16 shrink-0">5:30 PM</span><span><strong>DJ Ambientación:</strong> Selección musical de bienvenida mientras se completa el ingreso.</span></div>
+            <div class="flex gap-3 text-xs"><span class="font-extrabold text-amber-300 w-16 shrink-0">5:40 PM</span><span><strong>Saludo del Animador:</strong> Apertura emotiva bajo el lema <em>¡Incondicionales con Risaralda!</em></span></div>
+            <div class="flex gap-3 text-xs"><span class="font-extrabold text-amber-300 w-16 shrink-0">6:00 PM</span><span><strong>Saludo Institucional:</strong> Dr. Lucas Ignacio Arbeláez Cifuentes (Director Administrativo) y Miltong Jiménez Irreño (Líder DHO).</span></div>
+            <div class="flex gap-3 text-xs bg-amber-400/15 border border-amber-300/35 rounded-xl p-2"><span class="font-extrabold text-amber-300 w-16 shrink-0">6:15 PM</span><span><strong>Ceremonia de Reconocimientos:</strong> Exaltación en las 8 categorías de valores organizacionales.</span></div>
+            <div class="flex gap-3 text-xs bg-emerald-500/15 border border-emerald-400/35 rounded-xl p-2"><span class="font-extrabold text-emerald-300 w-16 shrink-0">6:45 PM</span><span><strong>Primera Ronda de Sorteos y Rifas:</strong> Explicación del procedimiento y primeros ganadores presentes.</span></div>
+          </div>
+
+          <!-- Bloque 2: Fiesta, Orquestas y Cierre -->
+          <div class="glass-box rounded-2xl p-4 space-y-2.5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-amber-300 border-b border-white/10 pb-1.5">🎶 Música, Hora Loca, Rifas y Retorno</p>
+            <div class="flex gap-3 text-xs"><span class="font-extrabold text-sky-300 w-16 shrink-0">7:15 PM</span><span><strong>DJ en Vivo + Cena Buffet:</strong> Apertura de pista y servicio de alimentación (plato fuerte + bebida).</span></div>
+            <div class="flex gap-3 text-xs bg-emerald-500/15 border border-emerald-400/35 rounded-xl p-2"><span class="font-extrabold text-emerald-300 w-16 shrink-0">8:15 PM</span><span><strong>Segunda Ronda de Rifas:</strong> Sorteo en bloque de 12 ganadores en pantalla gigante.</span></div>
+            <div class="flex gap-3 text-xs"><span class="font-extrabold text-sky-300 w-16 shrink-0">8:30 PM</span><span><strong>Primera Salida de Orquesta:</strong> Show musical en vivo (banda / orquesta por definir).</span></div>
+            <div class="flex gap-3 text-xs bg-amber-400/15 border border-amber-300/35 rounded-xl p-2"><span class="font-extrabold text-amber-300 w-16 shrink-0">9:25 PM</span><span><strong>Hora Loca y Simulacro Fin de Año:</strong> Activación especial liderada por el Área de Recreación.</span></div>
+            <div class="flex gap-3 text-xs"><span class="font-extrabold text-sky-300 w-16 shrink-0">10:15 PM</span><span><strong>Segunda Salida de Orquesta:</strong> Segundo bloque bailable (misma o segunda agrupación).</span></div>
+            <div class="flex gap-3 text-xs bg-emerald-500/15 border border-emerald-400/35 rounded-xl p-2"><span class="font-extrabold text-emerald-300 w-16 shrink-0">11:00 PM</span><span><strong>Última Ronda de Rifas:</strong> Cierre de los 100 premios + anuncio de horarios de retorno de buses.</span></div>
+            <div class="flex gap-3 text-xs"><span class="font-extrabold text-amber-300 w-16 shrink-0">2:00 AM</span><span><strong>Despedida Institucional:</strong> Agradecimiento y salida controlada de buses hacia sedes.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-blue-200/50 pt-3 border-t border-white/10">
+        <span>Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <span>Diapositiva 6 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 6: 8 RECONOCIMIENTOS INSTITUCIONALES                          -->
+    <!-- =================================================================== -->
+    <section class="slide slide-pearl p-7 sm:p-10 justify-between" data-title="8 Reconocimientos">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">05 · Orgullo Comfamiliar (6:15 p. m.)</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-[#0a182e]">8 Categorías de Reconocimiento Institucional</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300">Valores Organizacionales</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+          <div class="pearl-box rounded-2xl p-3.5 border-t-4 border-t-[#0a182e]">
+            <span class="text-xs font-extrabold text-amber-700">01</span>
+            <h3 class="text-xs font-extrabold text-[#0a182e] mt-0.5">Excelencia y Calidad</h3>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Auditores internos (calidad, ambiental, vial), equipo de Acreditación en Salud y reconocimientos externos.</p>
+          </div>
+          <div class="pearl-box rounded-2xl p-3.5 border-t-4 border-t-[#0a182e]">
+            <span class="text-xs font-extrabold text-amber-700">02</span>
+            <h3 class="text-xs font-extrabold text-[#0a182e] mt-0.5">Innovación y Transformación</h3>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Agentes de Cambio TED, Product Owners, Developers, Plan Operativo e ideas disruptivas.</p>
+          </div>
+          <div class="pearl-box rounded-2xl p-3.5 border-t-4 border-t-[#0a182e]">
+            <span class="text-xs font-extrabold text-amber-700">03</span>
+            <h3 class="text-xs font-extrabold text-[#0a182e] mt-0.5">Desarrollo del Talento</h3>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Mentores, participantes activos del programa Mentori y padrinos PITHCORI.</p>
+          </div>
+          <div class="pearl-box rounded-2xl p-3.5 border-t-4 border-t-[#0a182e]">
+            <span class="text-xs font-extrabold text-amber-700">04</span>
+            <h3 class="text-xs font-extrabold text-[#0a182e] mt-0.5">Solidaridad y Compromiso Social</h3>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Equipos y colaboradores activos en las iniciativas de voluntariado institucional.</p>
+          </div>
+          <div class="pearl-box rounded-2xl p-3.5 border-t-4 border-t-amber-500 bg-amber-50/40">
+            <span class="text-xs font-extrabold text-amber-700">05 · A unificar*</span>
+            <h3 class="text-xs font-extrabold text-[#0a182e] mt-0.5">Sostenibilidad / Diversidad</h3>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Guión: Movilidad sostenible (bici, patineta, caminata). Planeación: Mesa de Diversidad e Inclusión.</p>
+          </div>
+          <div class="pearl-box rounded-2xl p-3.5 border-t-4 border-t-[#0a182e]">
+            <span class="text-xs font-extrabold text-amber-700">06</span>
+            <h3 class="text-xs font-extrabold text-[#0a182e] mt-0.5">Guardianes del Bienestar</h3>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Brigadistas de emergencia, COPASST, Comité de Convivencia Laboral y Seguridad Vial.</p>
+          </div>
+          <div class="pearl-box rounded-2xl p-3.5 border-t-4 border-t-[#0a182e]">
+            <span class="text-xs font-extrabold text-amber-700">07</span>
+            <h3 class="text-xs font-extrabold text-[#0a182e] mt-0.5">Orgullo Deportivo</h3>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">Deportistas galardonados en Juegos Interempresariales e Intercajas y embajadores deportivos.</p>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-gradient-to-br from-[#0a182e] to-[#173664] text-white border-t-4 border-t-amber-400">
+            <span class="text-xs font-extrabold text-amber-300">08 · Especial 2026</span>
+            <h3 class="text-xs font-extrabold text-white mt-0.5">Héroes sin Capa</h3>
+            <p class="text-[11px] text-blue-100/90 mt-1 leading-snug">Solidaridad, valentía y respuesta extraordinaria durante la emergencia del sismo del 10 de agosto.</p>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3.5 py-2 mt-4">
+          * <strong>Nota para el Equipo Directivo:</strong> En el documento de planeación la categoría 05 aparece como <em>Diversidad, inclusión y respeto</em> y en el guión como <em>Liderazgo ambiental y movilidad sostenible</em>. Se propone definir hoy si se unifica o si se otorgan ambas menciones.
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-slate-400 pt-3 border-t border-slate-200">
+        <span>Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <span>Diapositiva 7 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 7: PANORAMA FINANCIERO EJECUTIVO (GRÁFICOS INTERACTIVOS)      -->
+    <!-- =================================================================== -->
+    <section class="slide slide-dark p-7 sm:p-10 justify-between" data-title="Resumen Financiero">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-300/25 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">06 · Presupuesto 2026 (Hoja Presentación Presupuesto)</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-white">Panorama Financiero Ejecutivo</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">Dentro del Techo Aprobado</span>
+        </div>
+
+        <!-- 4 KPIs -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+          <div class="glass-box rounded-2xl p-3.5">
+            <p class="text-[10px] uppercase tracking-wider text-blue-200/75 font-bold">Presupuesto Techo 2026</p>
+            <p class="text-2xl font-extrabold text-white mt-0.5">$450.000.000</p>
+            <p class="text-[11px] text-amber-300">$250.000 máx. / colaborador</p>
+          </div>
+          <div class="glass-box rounded-2xl p-3.5">
+            <p class="text-[10px] uppercase tracking-wider text-blue-200/75 font-bold">Base Operativa Definida</p>
+            <p class="text-2xl font-extrabold text-sky-300 mt-0.5">$326.861.900</p>
+            <p class="text-[11px] text-sky-200/80">72,6% del techo · $181.590 / pax</p>
+          </div>
+          <div class="rounded-2xl p-3.5 bg-emerald-500/15 border border-emerald-400/45">
+            <p class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold">Disponible Producción & Show</p>
+            <p class="text-2xl font-extrabold text-emerald-300 mt-0.5">$123.138.100</p>
+            <p class="text-[11px] text-emerald-100/85">27,4% · Orquesta, DJ, LED, Deco</p>
+          </div>
+          <div class="glass-box rounded-2xl p-3.5">
+            <p class="text-[10px] uppercase tracking-wider text-blue-200/75 font-bold">Base de Cálculo</p>
+            <p class="text-2xl font-extrabold text-amber-300 mt-0.5">1.800 pax</p>
+            <p class="text-[11px] text-blue-100/75">1.000 transporte · 100 rifas</p>
+          </div>
+        </div>
+
+        <!-- 2 Gráficos ApexCharts -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4">
+          <div class="lg:col-span-5 glass-box rounded-2xl p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-1">Distribución del Techo ($450M)</h3>
+            <div id="chart-budget-donut"></div>
+          </div>
+          <div class="lg:col-span-7 glass-box rounded-2xl p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-1">Principales Rubros Base (Millones COP)</h3>
+            <div id="chart-budget-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-blue-200/50 pt-2 border-t border-white/10">
+        <span>Fuente: Hoja PRESENTACIÓN PRESUPUESTO · Cifras en COP</span>
+        <span>Diapositiva 8 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 8: DESGLOSE DETALLADO + SIMULADOR EN VIVO PARA DIRECCIÓN      -->
+    <!-- =================================================================== -->
+    <section class="slide slide-pearl p-6 sm:p-8 justify-between" data-title="Detalle Presupuestal">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-200/80 pb-2.5">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">07 · Detalle Rubro a Rubro</p>
+            <h2 class="font-gala text-2xl sm:text-3xl font-bold text-[#0a182e]">Desglose Presupuestal y Simulador de Producción</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0a182e] text-amber-300">Base: $326.861.900</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-3.5">
+          <!-- Tabla de 11 rubros -->
+          <div class="lg:col-span-8 pearl-box rounded-2xl overflow-hidden">
+            <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+              <thead>
+                <tr class="bg-[#0a182e] text-amber-300 uppercase text-[10px] tracking-wider">
+                  <th class="py-2 px-3">Rubro</th>
+                  <th class="py-2 px-2 text-right">Cant.</th>
+                  <th class="py-2 px-2 text-right">V. Unitario</th>
+                  <th class="py-2 px-3 text-right">Valor Total</th>
+                  <th class="py-2 px-2 text-right">% Base</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200/80 text-slate-700">
+                <tr class="bg-amber-50/40 font-semibold">
+                  <td class="py-1.5 px-3">Alimentación — Buffet Plato Fuerte + Bebida</td>
+                  <td class="py-1.5 px-2 text-right">1.800</td>
+                  <td class="py-1.5 px-2 text-right">$62.000</td>
+                  <td class="py-1.5 px-3 text-right font-bold text-[#0a182e]">$111.600.000</td>
+                  <td class="py-1.5 px-2 text-right">34,1%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Lugar — Expofuturo Pabellón</td>
+                  <td class="py-1.5 px-2 text-right">1.800</td>
+                  <td class="py-1.5 px-2 text-right">$25.556</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$46.000.000</td>
+                  <td class="py-1.5 px-2 text-right">14,1%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Cócteles Bienvenida (4 estaciones: Mojito, Gin, Margarita)</td>
+                  <td class="py-1.5 px-2 text-right">1.800</td>
+                  <td class="py-1.5 px-2 text-right">$25.000</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$45.000.000</td>
+                  <td class="py-1.5 px-2 text-right">13,8%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Bebidas Alcohólicas — Aguardiente (2 medias / 333 mesas)</td>
+                  <td class="py-1.5 px-2 text-right">666</td>
+                  <td class="py-1.5 px-2 text-right">$50.000</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$33.300.000</td>
+                  <td class="py-1.5 px-2 text-right">10,2%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Rifas Institucionales</td>
+                  <td class="py-1.5 px-2 text-right">100</td>
+                  <td class="py-1.5 px-2 text-right">$300.000</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$30.000.000</td>
+                  <td class="py-1.5 px-2 text-right">9,2%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Transporte Institucional Colaboradores (Ida y Retorno)</td>
+                  <td class="py-1.5 px-2 text-right">1.000</td>
+                  <td class="py-1.5 px-2 text-right">$26.000</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$26.000.000</td>
+                  <td class="py-1.5 px-2 text-right">8,0%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Meseros</td>
+                  <td class="py-1.5 px-2 text-right">50</td>
+                  <td class="py-1.5 px-2 text-right">$350.000</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$17.500.000</td>
+                  <td class="py-1.5 px-2 text-right">5,4%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Hora Loca, Animador y Simulacro Fin de Año</td>
+                  <td class="py-1.5 px-2 text-right">1</td>
+                  <td class="py-1.5 px-2 text-right">—</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$9.161.900</td>
+                  <td class="py-1.5 px-2 text-right">2,8%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Agua en Botella</td>
+                  <td class="py-1.5 px-2 text-right">1.800</td>
+                  <td class="py-1.5 px-2 text-right">$3.500</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$6.300.000</td>
+                  <td class="py-1.5 px-2 text-right">1,9%</td>
+                </tr>
+                <tr>
+                  <td class="py-1.5 px-3">Servicio de Catering ($1M) + Transporte Logístico ($1M)</td>
+                  <td class="py-1.5 px-2 text-right">2</td>
+                  <td class="py-1.5 px-2 text-right">$1.000.000</td>
+                  <td class="py-1.5 px-3 text-right font-bold">$2.000.000</td>
+                  <td class="py-1.5 px-2 text-right">0,6%</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="bg-slate-100 font-extrabold text-[#0a182e]">
+                  <td class="py-2 px-3" colspan="3">SUBTOTAL BASE OPERATIVA</td>
+                  <td class="py-2 px-3 text-right text-sm">$326.861.900</td>
+                  <td class="py-2 px-2 text-right">100%</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- Simulador Interactivo de Producción (Bloque pendiente) -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-3">
+            <div class="rounded-2xl bg-[#0a182e] text-white p-4 border border-amber-400/45 space-y-3">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-300">Bloque Pendiente de Cotización</p>
+                <h3 class="text-sm font-extrabold text-white mt-0.5">Producción, Montaje & Artistas</h3>
+                <p class="text-[11px] text-blue-100/80 mt-1">
+                  Decoración e iluminación, pantalla LED, sonido, tarima, efectos, fotocabina, logística, orquesta(s), DJ y montaje mesas/sillas.
+                </p>
+              </div>
+
+              <div class="bg-white/10 rounded-xl p-3 space-y-2 no-print">
+                <div class="flex justify-between text-xs">
+                  <span class="text-amber-200 font-semibold">Simular asignación:</span>
+                  <strong id="sim-prod-val" class="text-amber-300">$115.000.000</strong>
+                </div>
+                <input type="range" id="sim-prod-slider" min="70" max="123" step="1" value="115" oninput="updateBudgetSim()"
+                  class="w-full accent-amber-400 cursor-pointer">
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                  <button onclick="setSimVal(95)" class="py-1 rounded-lg bg-white/10 hover:bg-amber-400/30 text-[10px] font-bold">Conservador</button>
+                  <button onclick="setSimVal(115)" class="py-1 rounded-lg bg-amber-400/25 hover:bg-amber-400/40 text-amber-200 text-[10px] font-bold">Equilibrado</button>
+                  <button onclick="setSimVal(123)" class="py-1 rounded-lg bg-white/10 hover:bg-amber-400/30 text-[10px] font-bold">Al Tope</button>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-xs pt-1 border-t border-white/15">
+                <div class="flex justify-between"><span class="text-blue-200">Total Proyectado:</span><strong id="sim-total" class="text-white">$441.861.900</strong></div>
+                <div class="flex justify-between"><span class="text-blue-200">Ahorro / Reserva:</span><strong id="sim-saving" class="text-emerald-300">$8.138.100</strong></div>
+                <div class="flex justify-between"><span class="text-blue-200">Costo por Colaborador:</span><strong id="sim-per-pax" class="text-amber-300">$245.479</strong></div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50 border border-amber-300 p-3 text-[11px] text-amber-950">
+              <strong>Margen exacto disponible:</strong> <span class="font-extrabold">$123.138.100</span> sin exceder el presupuesto aprobado de $450M.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-200">
+        <span>Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <span>Diapositiva 9 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 9: LOGÍSTICA CRÍTICA Y MITIGACIÓN DE RIESGOS                  -->
+    <!-- =================================================================== -->
+    <section class="slide slide-dark p-7 sm:p-10 justify-between" data-title="Logística y Control">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-300/25 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-300">08 · Excelencia Operativa</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-white">Logística Crítica, Movilidad y Control de Riesgos</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-white/10 text-amber-200 border border-amber-300/35">Operación Expofuturo</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+          <div class="glass-box rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🍽️</span>
+              <h3 class="text-sm font-extrabold text-amber-300 uppercase tracking-wider">Alimentos & Bebidas</h3>
+            </div>
+            <ul class="space-y-2 text-xs text-blue-100/90 leading-relaxed">
+              <li>• <strong>1.800 platos fuertes</strong> en formato buffet con bebida incluida ($111,6M) atendidos por <strong>50 meseros</strong> ($17,5M).</li>
+              <li>• <strong>4 estaciones simultáneas de cócteles</strong> (Mojito, Gin Tonic y Margarita) para evitar congestión en la bienvenida.</li>
+              <li>• <strong>Distribución controlada en mesa:</strong> 2 medias de aguardiente por mesa (333 mesas = 666 unidades) + hidratación garantizada (1.800 botellas de agua).</li>
+            </ul>
+          </div>
+
+          <div class="glass-box rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🚌</span>
+              <h3 class="text-sm font-extrabold text-sky-300 uppercase tracking-wider">Movilidad Segura ($26M)</h3>
+            </div>
+            <ul class="space-y-2 text-xs text-blue-100/90 leading-relaxed">
+              <li>• <strong>1.000 cupos estimados</strong> ($26.000 / persona ida y retorno) con 3 puntos estratégicos: <strong>Centro, Circunvalar y Dosquebradas</strong>.</li>
+              <li>• <strong>Dimensionamiento exacto:</strong> el cierre del 10 de diciembre entregará el conteo real por sede para contratar la flota justa sin sobrecostos.</li>
+              <li>• <strong>Control QR Ida y Regreso:</strong> monitoreo en vivo de abordaje y retorno seguro al cierre (2:00 a. m.).</li>
+            </ul>
+          </div>
+
+          <div class="glass-box rounded-2xl p-5 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <span class="text-2xl">🛡️</span>
+              <h3 class="text-sm font-extrabold text-emerald-300 uppercase tracking-wider">Control y Riesgos</h3>
+            </div>
+            <ul class="space-y-2 text-xs text-blue-100/90 leading-relaxed">
+              <li>• <strong>Acceso exclusivo colaboradores:</strong> validación automática contra planta activa + QR firmado HMAC antifraude.</li>
+              <li>• <strong>Cero filas por falta de internet:</strong> Pase VIP descargable en PNG + escáner en vivo con respaldo manual y contingencia supervisada.</li>
+              <li>• <strong>Cumplimiento legal y auditoría:</strong> aceptación trazable de Habeas Data (Ley 1581) y acta automática de ganadores de las 100 rifas.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-2xl bg-gradient-to-r from-amber-400/15 via-white/5 to-emerald-400/15 border border-amber-300/35 p-4 text-xs text-blue-100 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span>💡 <strong>Eficiencia presupuestal adicional:</strong> si la inscripción definitiva al 10 de diciembre cierra por debajo de 1.800 personas o 1.000 cupos de bus, se ajustan cantidades de catering y flota optimizando el gasto real.</span>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-blue-200/50 pt-3 border-t border-white/10">
+        <span>Comfamiliar Risaralda · Fiesta Blanca 2026</span>
+        <span>Diapositiva 10 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 10: CRONOGRAMA Y DECISIONES PARA LA DIRECCIÓN                 -->
+    <!-- =================================================================== -->
+    <section class="slide slide-pearl p-7 sm:p-10 justify-between" data-title="Hoja de Ruta y Decisiones">
+      <div>
+        <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-700">09 · Cierre Ejecutivo</p>
+            <h2 class="font-gala text-3xl sm:text-4xl font-bold text-[#0a182e]">Cronograma Clave y Decisiones Solicitadas Hoy</h2>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-[#0a182e] text-amber-300">Ruta al 18 Dic</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+          <!-- Cronograma -->
+          <div class="lg:col-span-5 pearl-box rounded-2xl p-5 space-y-3">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#0a182e] border-b border-slate-200 pb-2">📅 Hitos hacia el 18 de Diciembre</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="flex gap-3"><span class="font-extrabold text-amber-700 w-20 shrink-0">01 – 03 Dic</span><span class="text-slate-700">Aprobación directiva de temática, techo de producción y envío de invitación oficial.</span></div>
+              <div class="flex gap-3"><span class="font-extrabold text-amber-700 w-20 shrink-0">04 – 09 Dic</span><span class="text-slate-700">Cierre de contratación de producción técnica, DJ, orquesta(s) y listado de 8 reconocimientos.</span></div>
+              <div class="flex gap-3 bg-amber-50 p-2 rounded-xl border border-amber-200"><span class="font-extrabold text-amber-900 w-20 shrink-0">10 Dic</span><span class="text-amber-950"><strong>Cierre oficial de inscripciones:</strong> foto exacta de aforo y buses por sede.</span></div>
+              <div class="flex gap-3"><span class="font-extrabold text-amber-700 w-20 shrink-0">11 – 16 Dic</span><span class="text-slate-700">Confirmación final de catering, flota, premios de rifas y pruebas de escáner con equipo logístico.</span></div>
+              <div class="flex gap-3 bg-[#0a182e] text-white p-2.5 rounded-xl"><span class="font-extrabold text-amber-300 w-20 shrink-0">18 Dic</span><span><strong>¡Fiesta Blanca 2026!</strong> Operación Expofuturo (5:00 p. m. – 2:00 a. m.).</span></div>
+            </div>
+          </div>
+
+          <!-- 5 Decisiones para la Dirección -->
+          <div class="lg:col-span-7 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#0a182e]">✅ Decisiones Solicitadas al Equipo Directivo</h3>
+
+            <div class="pearl-box rounded-xl p-3 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#0a182e] text-amber-300 text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+              <p class="text-xs text-slate-700"><strong>Ratificar temática Fiesta Blanca</strong> y aprobar asignación dentro del saldo disponible de <strong>$123.138.100</strong> para producción técnica, decoración, sonido, pantalla LED y mobiliario.</p>
+            </div>
+            <div class="pearl-box rounded-xl p-3 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#0a182e] text-amber-300 text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+              <p class="text-xs text-slate-700"><strong>Definir propuesta artística:</strong> aprobar DJ y confirmar si la noche contará con 1 o 2 orquestas para las salidas de 8:30 p. m. y 10:15 p. m.</p>
+            </div>
+            <div class="pearl-box rounded-xl p-3 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#0a182e] text-amber-300 text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+              <p class="text-xs text-slate-700"><strong>Aprobar estructura de las 100 rifas ($30M):</strong> premios de $300.000 promedio y distribución en las 3 rondas (6:45 p. m., 8:15 p. m. y 11:00 p. m.).</p>
+            </div>
+            <div class="pearl-box rounded-xl p-3 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-[#0a182e] text-amber-300 text-xs font-extrabold flex items-center justify-center shrink-0">4</span>
+              <p class="text-xs text-slate-700"><strong>Unificar Categoría 05 de Reconocimientos</strong> (<em>Diversidad e Inclusión</em> vs. <em>Movilidad Sostenible</em>) y avalar la selección de homenajeados.</p>
+            </div>
+            <div class="pearl-box rounded-xl p-3 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-amber-500 text-[#0a182e] text-xs font-extrabold flex items-center justify-center shrink-0">5</span>
+              <p class="text-xs text-slate-700"><strong>Avalar horarios de buses</strong> (Centro, Circunvalar, Dosquebradas) y autorizar el lanzamiento inmediato de la invitación con el enlace oficial <a href="https://talentohumanoccf.github.io/scaner-fiesta/" target="_blank" rel="noopener" class="font-bold text-[#0a182e] underline">talentohumanoccf.github.io/scaner-fiesta/</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs pt-3 border-t border-slate-200">
+        <div class="flex items-center gap-3">
+          <div class="bg-[#0a182e] px-3 py-1.5 rounded-xl border border-amber-400/50 flex items-center">
+            <img src="https://i.imgur.com/yyI6FWO.png" alt="Comfamiliar Risaralda" class="h-6 w-auto object-contain">
+          </div>
+          <span class="font-gala text-lg font-bold text-[#0a182e]">✨ ¡Incondicionales con Risaralda!</span>
+        </div>
+        <span class="text-[11px] text-slate-400">Diapositiva 11 de 12</span>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 12: CIERRE — MUCHAS GRACIAS                                   -->
+    <!-- =================================================================== -->
+    <section class="slide slide-dark p-8 sm:p-12 justify-between text-center" data-title="Muchas Gracias">
+      <div class="bokeh" style="width:130px;height:130px;top:-20px;left:10%;"></div>
+      <div class="bokeh" style="width:95px;height:95px;top:35px;left:48%;"></div>
+      <div class="bokeh" style="width:140px;height:140px;top:-25px;right:10%;"></div>
+
+      <div class="relative z-10 flex justify-center pt-2">
+        <img src="https://i.imgur.com/yyI6FWO.png" alt="Comfamiliar Risaralda" class="h-12 sm:h-14 w-auto object-contain drop-shadow-lg">
+      </div>
+
+      <div class="relative z-10 my-auto max-w-3xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/45 text-amber-200 text-xs font-bold uppercase tracking-[0.22em]">
+          ✨ ¡Incondicionales con Risaralda! ✨
+        </div>
+
+        <h2 class="font-gala text-6xl sm:text-7xl font-bold text-white leading-none drop-shadow">
+          ¡Muchas <span class="text-amber-300">Gracias!</span>
+        </h2>
+
+        <p class="text-base sm:text-xl text-blue-100/90 leading-relaxed font-medium">
+          Celebramos lo que somos, lo que hemos construido juntos y a cada colaborador que hace posible esta gran familia Comfamiliar.
+        </p>
+
+        <div class="pt-4 flex flex-wrap items-center justify-center gap-3 text-xs">
+          <span class="glass-box px-4 py-2 rounded-full text-amber-200 font-bold">🤍 Fiesta Blanca 2026</span>
+          <span class="glass-box px-4 py-2 rounded-full text-white font-semibold">📅 18 de diciembre · Expofuturo</span>
+          <a href="https://talentohumanoccf.github.io/scaner-fiesta/" target="_blank" rel="noopener"
+            class="glass-box px-4 py-2 rounded-full text-sky-200 hover:text-amber-200 font-bold underline underline-offset-4">
+            🌐 talentohumanoccf.github.io/scaner-fiesta
+          </a>
+        </div>
+      </div>
+
+      <div class="relative z-10 pt-4 border-t border-amber-300/20 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-blue-200/70">
+        <span>Subdirección de Desarrollo Humano Organizacional · Comité Fiesta 2026</span>
+        <span>Diapositiva 12 de 12</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Barra de progreso -->
+  <div class="progress-track">
+    <div id="progressFill" class="progress-fill" style="width: 8.33%;"></div>
+  </div>
+
+  <!-- Controles inferiores -->
+  <nav class="deck-controls">
+    <div class="flex items-center gap-2">
+      <button class="ctrl-btn" onclick="prevSlide()" title="Anterior (←)">← Anterior</button>
+      <button class="ctrl-btn" onclick="nextSlide()" title="Siguiente (→)">Siguiente →</button>
+      <span id="slideCounter" class="text-xs font-bold text-amber-200 ml-2">1 / 12</span>
+      <span id="slideTitleBadge" class="hidden sm:inline text-xs text-blue-200/70 ml-1">· Portada Ejecutiva</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button class="ctrl-btn" onclick="toggleOverview()" title="Ver todas las diapositivas (O)">⊞ Índice</button>
+      <button class="ctrl-btn" onclick="window.print()" title="Imprimir o Guardar PDF">🖨️ PDF</button>
+      <button class="ctrl-btn" onclick="toggleFullscreen()" title="Pantalla completa (F)">⛶ Pantalla Completa</button>
+    </div>
+  </nav>
+</div>
+
+<!-- Modal Índice de Diapositivas -->
+<div id="overviewModal" class="hidden" onclick="if(event.target===this) toggleOverview();">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex items-center justify-between mb-5">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-amber-300 font-bold">Navegación Rápida</p>
+        <h3 class="font-gala text-3xl font-bold text-white">Índice de la Presentación</h3>
+      </div>
+      <button onclick="toggleOverview()" class="ctrl-btn">✕ Cerrar</button>
+    </div>
+    <div id="overviewGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+  </div>
+</div>
+
+<!-- Modal Ampliación de Imagen (Lightbox) -->
+<div id="imageZoomModal" style="z-index: 80;" class="hidden fixed inset-0 z-[80] bg-slate-950/92 backdrop-blur-md flex flex-col items-center justify-center p-4" onclick="closeImageZoom()">
+  <div class="max-w-5xl w-full flex flex-col items-center gap-3" onclick="event.stopPropagation()">
+    <img id="zoomImgEl" src="" alt="Vista ampliada" class="max-h-[80vh] w-auto rounded-2xl border-2 border-amber-300/60 shadow-2xl">
+    <div class="flex items-center justify-between w-full max-w-3xl gap-3">
+      <p id="zoomCaptionEl" class="text-xs sm:text-sm font-bold text-amber-200"></p>
+      <button onclick="closeImageZoom()" class="ctrl-btn shrink-0">✕ Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  let currentIdx = 0;
+  let chartsInitialized = false;
+
+  const BASE_OPERATIVA = 326861900;
+  const TECHO_2026 = 450000000;
+  const AFORO = 1800;
+
+  function showSlide(index) {
+    if (index < 0) index = 0;
+    if (index >= slides.length) index = slides.length - 1;
+    currentIdx = index;
+
+    slides.forEach((s, i) => s.classList.toggle("active", i === currentIdx));
+
+    const pct = ((currentIdx + 1) / slides.length) * 100;
+    document.getElementById("progressFill").style.width = pct + "%";
+    document.getElementById("slideCounter").textContent = `${currentIdx + 1} / ${slides.length}`;
+    document.getElementById("slideTitleBadge").textContent = "· " + (slides[currentIdx].dataset.title || "");
+
+    // Renderizar gráficos la primera vez que se visita la Slide 7 (índice 6)
+    if (currentIdx === 7 && !chartsInitialized) {
+      initBudgetCharts();
+      chartsInitialized = true;
+    }
+  }
+
+  function nextSlide() { showSlide(currentIdx + 1); }
+  function prevSlide() { showSlide(currentIdx - 1); }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  function toggleOverview() {
+    const modal = document.getElementById("overviewModal");
+    const isHidden = modal.classList.contains("hidden");
+    if (isHidden) {
+      const grid = document.getElementById("overviewGrid");
+      grid.innerHTML = slides.map((s, i) => `
+        <button onclick="showSlide(${i}); toggleOverview();"
+          class="text-left p-4 rounded-2xl border transition ${i === currentIdx ? "bg-amber-400/20 border-amber-300" : "bg-white/5 border-white/15 hover:border-amber-300/60"}">
+          <div class="text-[11px] font-bold text-amber-300">Diapositiva ${i + 1}</div>
+          <div class="text-base font-bold text-white mt-0.5">${s.dataset.title || ""}</div>
+        </button>`).join("");
+    }
+    modal.classList.toggle("hidden");
+  }
+
+  function openImageZoom(src, caption) {
+    document.getElementById("zoomImgEl").src = src;
+    document.getElementById("zoomCaptionEl").textContent = caption || "";
+    document.getElementById("imageZoomModal").classList.remove("hidden");
+  }
+  function closeImageZoom() {
+    document.getElementById("imageZoomModal").classList.add("hidden");
+  }
+
+  // Navegación por teclado
+  document.addEventListener("keydown", (e) => {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); nextSlide(); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); prevSlide(); }
+    else if (e.key === "Home") { e.preventDefault(); showSlide(0); }
+    else if (e.key === "End") { e.preventDefault(); showSlide(slides.length - 1); }
+    else if (e.key === "f" || e.key === "F") { toggleFullscreen(); }
+    else if (e.key === "o" || e.key === "O") { toggleOverview(); }
+    else if (e.key === "Escape") { document.getElementById("overviewModal").classList.add("hidden"); closeImageZoom(); }
+  });
+
+  // Formateo COP
+  function formatCOP(val) {
+    return "$" + Math.round(val).toLocaleString("es-CO");
+  }
+
+  // Simulador interactivo de producción (Slide 8)
+  function setSimVal(millions) {
+    const slider = document.getElementById("sim-prod-slider");
+    slider.value = millions;
+    updateBudgetSim();
+  }
+
+  function updateBudgetSim() {
+    const prodM = parseInt(document.getElementById("sim-prod-slider").value, 10) || 115;
+    const prodVal = prodM === 123 ? (TECHO_2026 - BASE_OPERATIVA) : prodM * 1000000;
+    const total = BASE_OPERATIVA + prodVal;
+    const saving = TECHO_2026 - total;
+    const perPax = total / AFORO;
+
+    document.getElementById("sim-prod-val").textContent = formatCOP(prodVal);
+    document.getElementById("sim-total").textContent = formatCOP(total);
+    document.getElementById("sim-saving").textContent = formatCOP(Math.max(0, saving));
+    document.getElementById("sim-per-pax").textContent = formatCOP(perPax);
+  }
+
+  // Gráficos ApexCharts (Slide 7)
+  function initBudgetCharts() {
+    // 1. Donut distribución del techo de $450M
+    const donutOptions = {
+      chart: { type: "donut", height: 310, foreColor: "#e2e8f0", background: "transparent" },
+      series: [
+        215.7,   // Alimentos, Cócteles, Licor, Agua, Meseros, Catering (111.6+45+33.3+6.3+17.5+2)
+        46.0,    // Lugar Expofuturo
+        39.16,   // Rifas (30) + Hora Loca/Animador (9.16)
+        26.0,    // Transporte Colaboradores
+        123.14   // Disponible Producción, Montaje, Orquesta, DJ
+      ],
+      labels: [
+        "Alimentos, Bebidas y Servicio ($215,7M)",
+        "Lugar Expofuturo ($46,0M)",
+        "Rifas y Animación ($39,2M)",
+        "Transporte Buses ($26,0M)",
+        "Disponible Producción y Show ($123,1M)"
+      ],
+      colors: ["#f3d98b", "#38bdf8", "#a78bfa", "#60a5fa", "#34d399"],
+      stroke: { colors: ["#0a182e"] },
+      legend: { position: "bottom", fontSize: "11px" },
+      dataLabels: {
+        formatter: (val) => val.toFixed(1) + "%"
+      },
+      tooltip: {
+        y: { formatter: (v) => "$" + v.toFixed(2) + "M COP" }
+      }
+    };
+    new ApexCharts(document.querySelector("#chart-budget-donut"), donutOptions).render();
+
+    // 2. Barras horizontales por rubro base
+    const barOptions = {
+      chart: { type: "bar", height: 310, toolbar: { show: false }, foreColor: "#cbd5e1", background: "transparent" },
+      series: [{
+        name: "Millones COP",
+        data: [111.6, 46.0, 45.0, 33.3, 30.0, 26.0, 17.5, 9.16, 6.3, 2.0]
+      }],
+      xaxis: {
+        categories: [
+          "Buffet + Bebida",
+          "Expofuturo Pabellón",
+          "Cócteles (4 est.)",
+          "Aguardiente (666)",
+          "Rifas (100 premios)",
+          "Transporte Buses",
+          "Meseros (50)",
+          "Hora Loca / Animador",
+          "Agua Botella (1.800)",
+          "Catering + Transp. Log."
+        ],
+        labels: { formatter: (v) => "$" + v + "M" }
+      },
+      colors: ["#d4af37"],
+      plotOptions: {
+        bar: { horizontal: true, borderRadius: 5, barHeight: "68%" }
+      },
+      dataLabels: {
+        enabled: true,
+        formatter: (v) => "$" + v + "M",
+        style: { fontSize: "10px", colors: ["#0a182e"] }
+      },
+      grid: { borderColor: "rgba(255,255,255,0.08)" },
+      theme: { mode: "dark" }
+    };
+    new ApexCharts(document.querySelector("#chart-budget-bars"), barOptions).render();
+  }
+
+  // Inicializar estado del simulador, QR del instrumento en vivo y gráficos en impresión
+  updateBudgetSim();
+  if (typeof QRCode !== "undefined") {
+    const qrTarget = document.getElementById("deck-app-qr");
+    if (qrTarget) {
+      new QRCode(qrTarget, {
+        text: "https://talentohumanoccf.github.io/scaner-fiesta/",
+        width: 74,
+        height: 74,
+        colorDark: "#0a182e",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+  }
+  window.addEventListener("beforeprint", () => {
+    if (!chartsInitialized) {
+      initBudgetCharts();
+      chartsInitialized = true;
+    }
+  });
+</script>
+</body>
+</html>
